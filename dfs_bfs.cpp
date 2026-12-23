@@ -63,7 +63,33 @@ shortest path from source to every other vertex.
 - pseudocode:
 
 */
+#include <queue>
+#include <vector>
+using namespace std;
 
+vector<int> bfs(vector<vector<int>> &adj) {
+    vector<bool> visited(adj.size(), false);
+    vector<int> res;
+    queue<int> q;
+
+    visited[0] = true;
+    q.push(0);
+
+    while (!q.empty()) {
+        int s = q.front();
+        q.pop();
+        res.push_back(s);
+
+        for (int i : adj[s]) {
+            if (!visited[i]) {
+                visited[i] = true;
+                q.push(i);
+            }
+        }
+    }
+
+    return res;
+}
 
 
 int main() {
@@ -82,4 +108,10 @@ int main() {
 
     for (int i = 0; i < V; i++)
         cout << res[i] << " ";
+
+    vector<int> bfsRes = bfs(adj);
+    
+    cout << "\nBFS: ";
+    for (int i = 0; i < V; i++)
+        cout << bfsRes[i] << " ";
 }
